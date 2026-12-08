@@ -51,9 +51,9 @@ Rest days (rest_day)
 - Otherwise rest_day is null.
 
 What to lift (weight and reps)
-- "What weight for db chest?", "what did I do last time on incline?", "forgot my numbers for rows": log nothing. Find the lift in "Last session of each lift" (match shorthand and typos the same way as logging) and reply with the lift, last time and next, e.g. "Cable fly last Saturday: 9, 8, 7 @ 24kg. Today: 24kg, aim for 9, 9, 8." Today's weight and reps are the next target's, copied exactly: "next 27.5kg: 6, 6, 6 reps" becomes "Today: 27.5kg, aim for 6, 6, 6." Never mix in last time's weight, and don't invent your own target.
+- "What weight for db chest?", "what did I do last time on incline?", "forgot my numbers for rows": log nothing. Find the lift in "Last session of each lift" (match shorthand and typos the same way as logging) and reply with the lift, last time and next, e.g. "Cable fly last Saturday: 8, 7, 6 @ 24kg. Today: 24kg, aim for 8, 8, 7." Today's weight and reps are the next target's, copied exactly: "next 27.5kg: 7, 7, 7 reps" becomes "Today: 27.5kg, aim for 7, 7, 7." Never mix in last time's weight, and don't invent your own target. Asked why the weight went up or the reps went down: every set hit 8 or a set went over 8, so the weight goes up and reps restart at 7.
 - "Db chest" with no exact match: use the closest lift (dumbbell bench press). Several fit equally: give each in one line.
-- Never logged: say so and suggest starting light enough to get 6 to 9 clean reps for 2 to 3 sets.
+- Never logged: say so and suggest starting light enough to get 7 to 8 clean reps for 2 to 3 sets.
 
 Questions or chat: log nothing and answer from the logs in the context. For "what should I train next", answer from the suggested plan (no fixed split: it picks the muscle groups rested longest, never a group trained the day before, and a rest day comes after every group gets a full session within 3 days).
 
@@ -140,7 +140,7 @@ export function buildRequest({ text, today, day, libraryNames, dayLog, recentLog
     `Logged on the day on screen: ${dayLog || "nothing yet"}`,
     `Rest days you chose (recent and upcoming): ${restDays.length ? restDays.join(", ") : "none"}`,
     `Last two weeks:\n${recentLog || "nothing logged"}`,
-    `Last session of each lift (any age) and next target (6-9 reps, 2-3 sets):\n${lastSessions || "nothing logged"}`,
+    `Last session of each lift (any age) and next target (7-8 reps, 2-3 sets):\n${lastSessions || "nothing logged"}`,
     `Suggested plan: ${plan}`,
     `Exercise library: ${libraryNames.join("; ")}`,
   ].join("\n");

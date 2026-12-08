@@ -65,26 +65,26 @@ test("compactSets says the weight once", () => {
   assert.equal(compactSets([s(null, 0, 60), s(null, 0, 60)]), "2 × 1 min");
 });
 
-test("nextTarget: below the top of 6-9, same weight, one more rep on each set under 9", () => {
-  assert.equal(nextTarget([s(9, 24), s(8, 24), s(7, 24)], "dumbbell bench press"), "24kg: 9, 9, 8 reps");
+test("nextTarget: every set under or at 8 but not all at 8, same weight, one more rep on each set under 8", () => {
+  assert.equal(nextTarget([s(8, 24), s(7, 24), s(6, 24)]), "24kg: 8, 8, 7 reps");
 });
 
-test("nextTarget: every set at 9+, add 2kg per dumbbell and start back at 6", () => {
-  assert.equal(nextTarget([s(9, 24), s(9, 24), s(10, 24)], "dumbbell bench press"), "26kg: 6, 6, 6 reps");
+test("nextTarget: every set at 8, add 2.5kg and start back at 7", () => {
+  assert.equal(nextTarget([s(8, 12.5), s(8, 12.5), s(8, 12.5)]), "15kg: 7, 7, 7 reps");
+  assert.equal(nextTarget([s(8, 65), s(8, 65)]), "67.5kg: 7, 7 reps");
 });
 
-test("nextTarget: barbell and machines go up 2.5kg", () => {
-  assert.equal(nextTarget([s(9, 65), s(9, 65)], "bench press"), "67.5kg: 6, 6 reps");
+test("nextTarget: any set over 8 adds weight, never fewer reps at the same weight", () => {
+  assert.equal(nextTarget([s(10, 12.5), s(10, 12.5), s(7, 12.5)]), "15kg: 7, 7, 7 reps");
+  assert.equal(nextTarget([s(10, 12.5), s(8, 12.5), s(8, 12.5)]), "15kg: 7, 7, 7 reps");
 });
 
 test("nextTarget: works off the top-weight sets, 2 to 3 of them", () => {
-  // warm-up at 20 ignored; one top set only still plans 2 sets
-  assert.equal(nextTarget([s(12, 20), s(7, 26)], "dumbbell shoulder press"), "26kg: 8, 8 reps");
-  // four top sets plan 3
-  assert.equal(nextTarget([s(9, 24), s(9, 24), s(8, 24), s(6, 24)], "dumbbell bench press"), "24kg: 9, 9, 9 reps");
+  assert.equal(nextTarget([s(12, 20), s(6, 26)]), "26kg: 7, 7 reps");
+  assert.equal(nextTarget([s(8, 24), s(8, 24), s(7, 24), s(6, 24)]), "24kg: 8, 8, 8 reps");
 });
 
 test("nextTarget: bodyweight adds a rep a set, holds add 5s", () => {
-  assert.equal(nextTarget([s(12, 0), s(10, 0)], "pull-up"), "bodyweight: 13, 11 reps");
-  assert.equal(nextTarget([{ reps: null, weight_kg: 0, duration_s: 60 }, { reps: null, weight_kg: 0, duration_s: 45 }], "plank"), "65s, 50s");
+  assert.equal(nextTarget([s(12, 0), s(10, 0)]), "bodyweight: 13, 11 reps");
+  assert.equal(nextTarget([{ reps: null, weight_kg: 0, duration_s: 60 }, { reps: null, weight_kg: 0, duration_s: 45 }]), "65s, 50s");
 });

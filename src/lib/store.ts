@@ -184,7 +184,7 @@ export async function loadLastSessions(day: string): Promise<string> {
     last.set(r.exercise.name, entry);
   }
   return [...last]
-    .map(([name, s]) => `${name}: last ${niceDate(s.day)} ${compactSets(s.sets)}; next ${nextTarget(s.sets, name)}`)
+    .map(([name, s]) => `${name}: last ${niceDate(s.day)} ${compactSets(s.sets)}; next ${nextTarget(s.sets)}`)
     .join("\n");
 }
 
