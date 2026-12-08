@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "kelvo",
     short_name: "kelvo",
     description: "Log lifts and runs by chatting. See which muscles you hit today.",
-    start_url: "/open.html",
+    start_url: "/open.html?v=2",
     display: "standalone",
     background_color: "#0A0A0A",
     theme_color: "#0A0A0A",

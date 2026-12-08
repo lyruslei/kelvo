@@ -8,6 +8,7 @@ import { takeSlide } from "./SlideLink";
 export default function PageSlide({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
+    document.documentElement.dataset.opened = "";
     const dir = takeSlide();
     if (!dir || !ref.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     ref.current.animate(

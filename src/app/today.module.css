@@ -1,4 +1,7 @@
+@keyframes appear { from { opacity: 0; } }
+
 .shell {
+  animation: appear 250ms ease-out;
   max-width: 520px;
   margin: 0 auto;
   min-height: calc(100dvh - var(--nav-h));

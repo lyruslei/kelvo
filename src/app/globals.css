@@ -22,6 +22,9 @@
 :root:has([data-tabbar]) { --nav-h: calc(84px + env(safe-area-inset-bottom)); }
 body:has([data-tabbar]) { padding-bottom: var(--nav-h); }
 
+[data-tabbar] { transition: opacity 250ms ease-out; }
+:root:not([data-opened]) body:has([data-splash]) [data-tabbar] { opacity: 0; }
+
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 
