@@ -53,7 +53,7 @@ export default function Chat({ initial, day, isToday }: { initial: Message[]; da
           m.role === "user" ? (
             <p key={i} className={styles.user}>{m.text}</p>
           ) : (
-            <p key={i} className={styles.bot}>{m.text}</p>
+            <p key={i} className={styles.bot}>{m.text.replace(/(\d+(?:\.\d+)?)\s?kg\b(?!\s*\()/g, (kg, n) => `${kg} (${Math.round(Number(n) * 2.20462)}lbs)`)}</p>
           ),
         )}
         {pending && <p className={`${styles.bot} ${styles.thinking}`}>Logging…</p>}
